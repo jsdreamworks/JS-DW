@@ -378,6 +378,7 @@
     result.querySelector('[data-result-title]').textContent = title;
     result.querySelector('[data-result-text]').textContent = text;
     result.classList.toggle('result--error', !!isError);
+    var oldDetail = result.querySelector('[data-error-detail]'); if (oldDetail) oldDetail.hidden = true;
     briefEl.textContent = briefText(values());
     copyStatus.textContent = '';
     result.hidden = false;
@@ -412,7 +413,13 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify((function (v) { v._subject = 'Free quote request: ' + v.projectLabel + (v.business ? ' (' + v.business + ')' : ''); v._replyto = v.email; return v; })(values()))
     }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (!res.ok) {
+        // Keep the service's own explanation, so problems can be diagnosed from a screenshot.
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          var why = data && data.errors && data.errors.length ? data.errors.map(function (x) { return x.message; }).join(' ') : (data && data.error) || '';
+          throw new Error('Error ' + res.status + (why ? ': ' + why : ''));
+        });
+      }
       form.hidden = true;
       result.querySelector('[data-brief]').hidden = true;
       result.querySelector('.actions').hidden = true;
@@ -420,7 +427,7 @@
       result.querySelector('[data-result-text]').textContent = 'We\'ll reply by email' + (form.dataset.reply ? ' within ' + form.dataset.reply : '') + '.';
       result.hidden = false;
       result.focus();
-    }).catch(function () {
+    }).catch(function (err) {
       // Keep everything the visitor typed and offer a copy instead.
       var to = form.dataset.email;
       var mail = result.querySelector('[data-mailto]');
@@ -430,6 +437,8 @@
         mail.hidden = false;
       }
       showResult('Your quote request could not be sent', 'Something went wrong and nothing was sent. Press "Send by email" to send the same details from your email app instead, or try again.', true);
+      var detail = result.querySelector('[data-error-detail]');
+      if (detail) { detail.textContent = 'Details: ' + (location.protocol === 'file:' ? 'this page was opened from a file on your computer, and the form service only accepts requests from a website. ' : '') + (err && err.message ? err.message : 'network error'); detail.hidden = false; }
     }).then(function () {
       submit.disabled = false;
       submit.textContent = 'Send my quote request';
