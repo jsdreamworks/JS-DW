@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-hidden="true">
+  <defs><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C4F24"/><stop offset=".45" stop-color="#C27C45"/><stop offset=".78" stop-color="#E3A872"/><stop offset="1" stop-color="#C98A50"/></linearGradient>
+  <radialGradient id="gl" cx=".75" cy=".2" r=".8"><stop offset="0" stop-color="#3E7C80" stop-opacity=".35"/><stop offset="1" stop-color="#3E7C80" stop-opacity="0"/></radialGradient></defs>
+  <rect width="960" height="720" fill="#3A2A2E"/><rect width="960" height="720" fill="url(#gl)"/>
+  <rect x="40" y="40" width="880" height="640" rx="28" fill="none" stroke="url(#cu)" stroke-opacity=".55" stroke-width="2"/>
+  <text x="480" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#F3EEE6">JS Luxe Beauty</text>
+  <rect x="380" y="420" width="200" height="2" fill="url(#cu)"/>
+  <text x="480" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" letter-spacing="8" fill="url(#cu)">COMING SOON</text>
+</svg>
