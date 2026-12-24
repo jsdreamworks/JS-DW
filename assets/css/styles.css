@@ -705,3 +705,14 @@ ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
   .compare tfoot .button { display: block; width: 100%; padding: .5rem .2rem; font-size: .72rem; line-height: 1.2; white-space: normal; }
 }
 .work__logo--dark { background: #0F1215; border: 1px solid rgba(243,238,230,.12); }
+
+/* Coming soon page */
+.soon { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.soon__item { scroll-margin-top: 6rem; display: grid; background: #fff; border: 1px solid #E4DBCB; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 1px 2px rgba(30,35,40,.06), 0 12px 32px -18px rgba(30,35,40,.25); border-top: 4px solid var(--brand, #C27C45); }
+.soon__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--brand, #1E2328); }
+.soon__body { padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: .6rem; align-content: start; }
+.soon__body .eyebrow { color: #8C4F24; }
+.soon__name { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--ink); }
+.soon__body p { margin: 0; color: #4A5058; }
+.soon__body .button { justify-self: start; margin-top: .5rem; }
+.soon__item:target { outline: 3px solid #C27C45; outline-offset: 4px; }
