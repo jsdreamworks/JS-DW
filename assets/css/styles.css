@@ -663,6 +663,17 @@ a { color: var(--teal-light); }
   .js .directory__text::before { background: var(--gold); opacity: .5; }
   .js .directory__name .tag--soon { opacity: .9; }
 }
+/* Same directory on a light section (home page): dark names, deep copper when active */
+@media (min-width: 64rem) {
+  .js .section--light .directory__entry { color: var(--ink); }
+  .js .section--light .directory__item, .js .section--light .directory__item:first-child { border-color: #DCD2C1; }
+  .js .section--light .directory__name { color: #4A5058; }
+  .js .section--light .directory__entry:hover .directory__name { color: var(--ink); }
+  .js .section--light .directory__item.is-active .directory__name { color: #8C4F24; }
+  .js .section--light .directory__text .eyebrow, .js .section--light .directory__text .link-arrow { color: #8C4F24; }
+  .js .section--light .directory__summary { color: #4A5058; }
+  .js .section--light .directory__text::before { background: #C27C45; opacity: .6; }
+}
 ul.tags { margin: var(--space-4) 0 var(--space-6); }
 ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
 /* Care plans: tags never touch the button, buttons line up */
