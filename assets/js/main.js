@@ -578,7 +578,26 @@
   document.addEventListener('contextmenu', function (e) {
     if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     e.preventDefault();
+    showNotice(e.clientX, e.clientY);
   });
+  var tip, timer;
+  function showNotice(x, y) {
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'copy-notice';
+      tip.setAttribute('role', 'status');
+      tip.textContent = '\u00a9 ' + new Date().getFullYear() + ' JS DreamWorks. All content is protected by copyright.';
+      document.body.appendChild(tip);
+    }
+    tip.classList.remove('is-on');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - w - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(y + 14, window.innerHeight - h - 8)) + 'px';
+    void tip.offsetWidth;
+    tip.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { tip.classList.remove('is-on'); }, 2200);
+  }
   document.addEventListener('dragstart', function (e) {
     if (e.target.tagName === 'IMG' || e.target.tagName === 'svg' || e.target.closest('svg')) e.preventDefault();
   });

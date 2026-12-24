@@ -733,3 +733,5 @@ ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
 @media (max-width: 30rem) { .subscribe__form { grid-template-columns: 1fr; } }
 .site-footer__copyright { margin-top: .5rem !important; opacity: .8; }
 img { -webkit-user-drag: none; user-select: none; }
+.copy-notice { position: fixed; z-index: 9999; max-width: 18rem; padding: .55rem .8rem; border-radius: .6rem; background: #1E2328; color: #F3EEE6; border: 1px solid #C27C45; font-size: .85rem; line-height: 1.35; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); pointer-events: none; opacity: 0; transform: translateY(4px) scale(.97); transition: opacity .18s ease, transform .18s ease; }
+.copy-notice.is-on { opacity: 1; transform: none; }
