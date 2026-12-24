@@ -1,5 +1,4 @@
 {
-  "_help": "Client websites shown on the Work page, with the client's permission (confirmed by Jas, 19 Dec 2026). Add a screenshot later by setting \"image\" to a file in src/assets/img/work/ (1600x1000) plus imageAlt.",
   "projects": [
     {
       "id": "hair-with-care",
@@ -7,7 +6,20 @@
       "url": "https://hairwithcare.ca",
       "kind": "Salon website",
       "summary": "",
-      "services": [],
+      "services": [
+        "Website design",
+        "Hosting",
+        "Monthly website care",
+        "SEO",
+        "Content updates",
+        "Logo design",
+        "Business card design",
+        "Domain and DNS setup",
+        "Website speed optimisation",
+        "Google Business Profile setup",
+        "Local SEO setup",
+        "Google Ads campaign setup"
+      ],
       "logo": "",
       "accent": "#3E7C80"
     },
