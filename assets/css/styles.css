@@ -716,3 +716,20 @@ ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
 .soon__body p { margin: 0; color: #4A5058; }
 .soon__body .button { justify-self: start; margin-top: .5rem; }
 .soon__item:target { outline: 3px solid #C27C45; outline-offset: 4px; }
+
+/* Footer newsletter signup */
+.subscribe { display: grid; gap: var(--space-5); align-items: center; padding-block: var(--space-7); margin-bottom: var(--space-7); border-bottom: 1px solid var(--line); }
+@media (min-width: 52rem) { .subscribe { grid-template-columns: 1fr 1.1fr; } }
+.subscribe__title { margin: 0 0 .4rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.subscribe__text p { margin: 0; }
+.subscribe__form { display: grid; grid-template-columns: 1fr auto; gap: .6rem; }
+.subscribe__form input[type="email"] { min-width: 0; padding: .85rem 1rem; border-radius: 999px; border: 1px solid rgba(243,238,230,.25); background: rgba(243,238,230,.06); color: var(--ivory, #F3EEE6); font: inherit; }
+.subscribe__form input[type="email"]::placeholder { color: rgba(243,238,230,.55); }
+.subscribe__form input[type="email"]:focus-visible { outline: 2px solid #C27C45; outline-offset: 2px; }
+.subscribe__status, .subscribe__fine { grid-column: 1 / -1; margin: 0; font-size: var(--step--1); }
+.subscribe__status { color: #E3A872; min-height: 1.2em; }
+.subscribe__fine { color: var(--text-muted); }
+.subscribe__fine a { color: inherit; }
+@media (max-width: 30rem) { .subscribe__form { grid-template-columns: 1fr; } }
+.site-footer__copyright { margin-top: .5rem !important; opacity: .8; }
+img { -webkit-user-drag: none; user-select: none; }

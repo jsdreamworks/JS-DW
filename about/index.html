@@ -7,6 +7,16 @@
   <meta name="description" content="How JS DreamWorks and JS Digital Studio fit together.">
   <link rel="canonical" href="https://jsdreamworks.com/about/">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JS DreamWorks">
+  <meta property="og:title" content="About | JS DreamWorks">
+  <meta property="og:description" content="How JS DreamWorks and JS Digital Studio fit together.">
+  <meta property="og:url" content="https://jsdreamworks.com/about/">
+  <meta property="og:image" content="https://jsdreamworks.com/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="JS DreamWorks logo">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -85,6 +95,20 @@
   </main>
 
   <footer class="site-footer">
+    <div class="container subscribe">
+      <div class="subscribe__text">
+        <h2 class="subscribe__title">Be first to hear what's new</h2>
+        <p class="muted">Brand launches, offers and website tips from JS DreamWorks. No spam, and you can unsubscribe any time.</p>
+      </div>
+      <form class="subscribe__form" data-subscribe action="https://formspree.io/f/xaejdgqz" method="post" novalidate>
+        <label class="visually-hidden" for="sub-email">Email address</label>
+        <input id="sub-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+        <label class="visually-hidden" aria-hidden="true">Leave this empty<input name="company_url" tabindex="-1" autocomplete="off"></label>
+        <button class="button button--gold" type="submit">Subscribe</button>
+        <p class="subscribe__status" role="status" aria-live="polite"></p>
+        <p class="subscribe__fine">By subscribing you agree to our <a href="../privacy/">Privacy Policy</a>.</p>
+      </form>
+    </div>
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
         <img class="site-footer__logo" src="../assets/img/logo/jsd-dreamworks-on-dark.svg" alt="JS DreamWorks" width="150" height="150" loading="lazy">
@@ -123,6 +147,7 @@
     </div>
     <div class="container site-footer__legal">
       <p>© 2026 JS DreamWorks. All rights reserved. All quotes are free and without obligation.</p>
+      <p class="site-footer__copyright">The design, text, graphics, logos and code of this website are the property of JS DreamWorks and are protected by copyright. They may not be copied, reproduced or reused without written permission. Client logos and websites shown belong to their owners.</p>
     </div>
   </footer>
 </body>

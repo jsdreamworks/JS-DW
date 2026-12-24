@@ -542,3 +542,44 @@
     copyStatus.textContent = 'Downloaded quote-request.txt.';
   });
 })();
+
+/* Newsletter signup in the footer */
+(function () {
+  var form = document.querySelector('[data-subscribe]');
+  if (!form) return;
+  var status = form.querySelector('.subscribe__status');
+  var btn = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.elements.email.value.trim();
+    if (form.elements.company_url.value) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = 'Please enter a valid email address.';
+      form.elements.email.focus();
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Subscribing…'; status.textContent = '';
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: email, _replyto: email, _subject: 'New subscriber: ' + email, type: 'Newsletter signup', page: location.pathname })
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.textContent = 'Thanks, you\u2019re subscribed.';
+    }).catch(function () {
+      status.textContent = 'That didn\u2019t go through. Please try again, or email us to subscribe.';
+    }).then(function () { btn.disabled = false; btn.textContent = 'Subscribe'; });
+  });
+})();
+
+/* Light copy protection: no right-click menu or image dragging (form fields still work) */
+(function () {
+  document.addEventListener('contextmenu', function (e) {
+    if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    e.preventDefault();
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target.tagName === 'IMG' || e.target.tagName === 'svg' || e.target.closest('svg')) e.preventDefault();
+  });
+})();
