@@ -287,7 +287,7 @@
     var screen = el('span', 'work__screen'); screen.setAttribute('aria-hidden', 'true');
     if (/^assets\/img\/work\/[a-z0-9._-]+$/i.test(w.logo || '')) {
       var box = el('span', 'work__logo' + (w.logoBg === 'dark' ? ' work__logo--dark' : '')); var img = el('img');
-      img.src = workRoot + w.logo; img.alt = ''; img.width = 400; img.height = 240; img.loading = 'lazy'; img.decoding = 'async';
+      img.src = workRoot + w.logo; img.alt = (w.name || '') + ' logo'; img.width = 400; img.height = 240; img.loading = 'lazy'; img.decoding = 'async';
       box.appendChild(img); screen.appendChild(box);
     } else {
       screen.appendChild(el('span', 'work__mono', w.name.split(/\s+/).filter(Boolean).map(function (x) { return x[0]; }).join('').slice(0, 3)));

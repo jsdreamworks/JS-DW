@@ -1,4 +1,6 @@
+# JS DreamWorks: all public pages may be crawled, including by AI search assistants.
 User-agent: *
 Allow: /
 
+# Summary for AI assistants: https://jsdreamworks.com/llms.txt
 Sitemap: https://jsdreamworks.com/sitemap.xml
