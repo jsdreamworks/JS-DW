@@ -160,17 +160,20 @@
 
   if (!reduce && finePointer) {
     // 3D tilt on cards
-    Array.prototype.forEach.call(document.querySelectorAll('[data-tilt], .package'), function (card) {
-      card.addEventListener('pointermove', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tilt], .package'), bindTilt);
+  }
+  function bindTilt(card) {
+    if (reduce || !finePointer) return;
+    card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         card.style.transform = 'rotateX(' + ((0.5 - y) * 8).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 10).toFixed(2) + 'deg) translateZ(0)';
         card.style.setProperty('--px', (x * 100).toFixed(1) + '%');
         card.style.setProperty('--py', (y * 100).toFixed(1) + '%');
       });
-      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
-    });
-
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  }
+  if (!reduce && finePointer) {
     // Magnetic buttons
     Array.prototype.forEach.call(document.querySelectorAll('[data-magnetic]'), function (btn) {
       btn.addEventListener('pointermove', function (e) {
@@ -242,6 +245,70 @@
       }).observe(canvas);
     }
     requestAnimationFrame(draw);
+  }
+
+  /* ---------- Work page: newest projects from data/work.json ----------
+     The Work Studio saves that file, so the page picks up edits without a rebuild. */
+  var workList = document.querySelector('[data-work-src]');
+  if (workList && location.protocol !== 'file:' && window.fetch) {
+    var workRoot = workList.getAttribute('data-work-root') || '';
+    fetch(workList.getAttribute('data-work-src') + '?v=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.projects) || !data.projects.length) return;
+        var cards = data.projects.map(workCard).filter(Boolean);
+        if (!cards.length) return;
+        workList.textContent = '';
+        cards.forEach(function (li) { workList.appendChild(li); bindTilt(li.firstChild); });
+      })
+      .catch(function () { /* keep the built cards */ });
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function workCard(w, i) {
+    if (!w || typeof w.name !== 'string' || typeof w.url !== 'string') return null;
+    var url;
+    try { url = new URL(w.url); } catch (e) { return null; }
+    if (url.protocol !== 'https:') return null;
+    var domain = url.hostname.replace(/^www\./, '');
+    var li = el('li', 'work__item is-in');
+    li.setAttribute('data-reveal', '');
+    li.style.setProperty('--accent', /^#[0-9a-f]{6}$/i.test(w.accent || '') ? w.accent : '#C27C45');
+    li.style.setProperty('--d', (i * 100) + 'ms');
+    var a = el('a', 'work__card');
+    a.href = url.href; a.rel = 'noopener'; a.setAttribute('data-tilt', '');
+    var bar = el('span', 'work__browser'); bar.setAttribute('aria-hidden', 'true');
+    var dots = el('span', 'work__dots'); dots.appendChild(el('i')); dots.appendChild(el('i')); dots.appendChild(el('i'));
+    bar.appendChild(dots); bar.appendChild(el('span', 'work__url', domain));
+    var screen = el('span', 'work__screen'); screen.setAttribute('aria-hidden', 'true');
+    if (/^assets\/img\/work\/[a-z0-9._-]+$/i.test(w.logo || '')) {
+      var box = el('span', 'work__logo'); var img = el('img');
+      img.src = workRoot + w.logo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      box.appendChild(img); screen.appendChild(box);
+    } else {
+      screen.appendChild(el('span', 'work__mono', w.name.split(/\s+/).filter(Boolean).map(function (x) { return x[0]; }).join('').slice(0, 3)));
+    }
+    var meta = el('div', 'work__meta');
+    if (w.kind) meta.appendChild(el('span', 'work__kind', String(w.kind)));
+    meta.appendChild(el('span', 'work__name', w.name));
+    if (w.summary) meta.appendChild(el('p', 'work__summary', String(w.summary)));
+    var services = Array.isArray(w.services) ? w.services.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+    if (services.length) {
+      meta.appendChild(el('span', 'work__services-label', 'What we did'));
+      var ul = el('ul', 'tags'); ul.setAttribute('role', 'list');
+      services.forEach(function (x) { ul.appendChild(el('li', '', x)); });
+      meta.appendChild(ul);
+    }
+    var go = el('span', 'link-arrow', 'Visit the live site');
+    go.appendChild(el('span', 'visually-hidden', ' (opens ' + domain + ')'));
+    meta.appendChild(go);
+    a.appendChild(bar); a.appendChild(screen); a.appendChild(meta);
+    li.appendChild(a);
+    return li;
   }
 
   /* ---------- Project enquiry form ---------- */

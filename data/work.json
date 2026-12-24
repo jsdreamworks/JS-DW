@@ -1,0 +1,35 @@
+{
+  "_help": "Client websites shown on the Work page, with the client's permission (confirmed by Jas, 19 Dec 2026). Add a screenshot later by setting \"image\" to a file in src/assets/img/work/ (1600x1000) plus imageAlt.",
+  "projects": [
+    {
+      "id": "hair-with-care",
+      "name": "Hair with Care",
+      "url": "https://hairwithcare.ca",
+      "kind": "Salon website",
+      "summary": "",
+      "services": [],
+      "logo": "",
+      "accent": "#3E7C80"
+    },
+    {
+      "id": "coleman-roofing",
+      "name": "Coleman Roofing",
+      "url": "https://colemanroofing.ca",
+      "kind": "Roofing company website",
+      "summary": "",
+      "services": [],
+      "logo": "",
+      "accent": "#C27C45"
+    },
+    {
+      "id": "konstantin-homes",
+      "name": "Konstantin Homes",
+      "url": "https://konstantinhomes.ca",
+      "kind": "Homes website",
+      "summary": "",
+      "services": [],
+      "logo": "",
+      "accent": "#8C4F24"
+    }
+  ]
+}

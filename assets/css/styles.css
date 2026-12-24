@@ -649,3 +649,32 @@ a { color: var(--teal-light); }
 .site-footer__contact a { color: var(--gold-light); text-decoration: none; }
 .site-footer__contact a:hover { text-decoration: underline; }
 .site-footer__nav--legal a { font-size: var(--step--1); color: var(--text-muted); }
+
+/* ---------- Contrast and layout fixes (Dec 24) ---------- */
+/* Brand directory sits on the dark page: light names, copper when active */
+@media (min-width: 64rem) {
+  .js .directory__entry { color: var(--text); }
+  .js .directory__item, .js .directory__item:first-child { border-color: rgba(243,238,230,.14); }
+  .js .directory__name { color: #D9D3CA; }
+  .js .directory__entry:hover .directory__name { color: var(--text); }
+  .js .directory__item.is-active .directory__name { color: var(--gold-light); }
+  .js .directory__text .eyebrow, .js .directory__text .link-arrow { color: var(--gold-light); }
+  .js .directory__summary { color: var(--text-muted); }
+  .js .directory__text::before { background: var(--gold); opacity: .5; }
+  .js .directory__name .tag--soon { opacity: .9; }
+}
+/* Care plans: tags never touch the button, buttons line up */
+.care-plan ul.tags { margin: var(--space-3) 0 var(--space-6); }
+.care-plan .button { margin-top: auto; }
+
+/* ---------- Work cards with client logos ---------- */
+.work__logo { position: relative; z-index: 1; display: grid; place-items: center; width: 62%; height: 58%; padding: 1rem 1.4rem; border-radius: 18px; background: #FBF8F3; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); transform: translateZ(40px); transition: transform .6s var(--ease-out); }
+.work__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.work__card:hover .work__logo { transform: translateZ(60px) scale(1.04); }
+.work__screen:has(.work__logo)::before, .work__screen:has(.work__logo)::after { display: none; }
+.work__summary { color: var(--text-muted); margin: 0 0 var(--space-2); }
+.work__services-label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-top: var(--space-2); }
+.work ul.tags { margin: var(--space-2) 0 var(--space-4); }
+.work .tags li { padding: .2rem .7rem; font-size: .8rem; background: rgba(62,124,128,.16); border-color: rgba(111,179,181,.3); color: var(--text); }
+.work__meta { flex: 1; }
+.work__meta .link-arrow { margin-top: auto; }
