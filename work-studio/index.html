@@ -51,6 +51,10 @@
     .ws-save { position: sticky; bottom: 0; z-index: 5; display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; padding: var(--space-4) var(--space-5); margin-top: var(--space-5); background: rgba(21,24,28,.94); border: 1px solid var(--line); border-radius: var(--radius-lg); backdrop-filter: blur(8px); }
     .ws-dirty { color: var(--gold-light); font-weight: 600; }
     .ws-err { color: #FFB4AB; font-size: .85rem; margin-top: var(--space-1); }
+    .ws-bg { border: 0; padding: 0; margin: var(--space-3) 0 0; }
+    .ws-bg legend { font-weight: 600; font-size: .9rem; margin-bottom: var(--space-1); }
+    .ws-bg label { display: flex; gap: .5rem; align-items: center; margin: .3rem 0; font-weight: 400; }
+    .ws-logo__box.is-dark { background: #0F1215; color: #ABB1B8; border: 1px solid rgba(243,238,230,.12); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -132,11 +136,16 @@
       <label>Services you did for them</label>
       <div class="ws-chips" data-chips></div>
       <div class="ws-other"><input type="text" data-other maxlength="40" placeholder="Another service"><button class="ws-small" type="button" data-add-other>Add</button></div>
-      <label>Logo <small>(SVG, PNG or JPG. Shown on a light background.)</small></label>
+      <label>Logo <small>(SVG, PNG or JPG)</small></label>
       <div class="ws-logo">
         <div class="ws-logo__box" data-logo-box>No logo yet. The card shows initials.</div>
         <div>
           <input type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" data-logo-file>
+          <fieldset class="ws-bg">
+            <legend>Logo background</legend>
+            <label><input type="radio" value="light" data-bg> Light <small>(for dark logos)</small></label>
+            <label><input type="radio" value="dark" data-bg> Dark <small>(for light or white logos)</small></label>
+          </fieldset>
           <div class="ws-btns" style="margin-top:var(--space-2)"><button class="ws-small" type="button" data-logo-clear>Remove logo</button></div>
         </div>
       </div>
@@ -192,7 +201,8 @@
         summary: String(p.summary || '').replace(/\s+/g, ' ').trim(),
         services: (Array.isArray(p.services) ? p.services : []).map(function (s) { return String(s).trim(); }).filter(Boolean),
         logo: /^assets\/img\/work\/[a-z0-9._-]+$/i.test(p.logo || '') ? p.logo : '',
-        accent: /^#[0-9a-f]{6}$/i.test(p.accent || '') ? p.accent : '#C27C45'
+        accent: /^#[0-9a-f]{6}$/i.test(p.accent || '') ? p.accent : '#C27C45',
+        logoBg: p.logoBg === 'dark' ? 'dark' : 'light'
       };
     }
 
@@ -239,6 +249,11 @@
           setDirty(true); render();
         });
         var box = q('[data-logo-box]'), src = logoSrc(p);
+        box.classList.toggle('is-dark', p.logoBg === 'dark');
+        node.querySelectorAll('[data-bg]').forEach(function (r) {
+          r.name = 'bg-' + i; r.checked = (p.logoBg || 'light') === r.value;
+          r.addEventListener('change', function () { if (r.checked) { p.logoBg = r.value; box.classList.toggle('is-dark', r.value === 'dark'); setDirty(true); } });
+        });
         if (src) { box.textContent = ''; var img = document.createElement('img'); img.alt = 'Current logo'; img.src = src; box.appendChild(img); }
         q('[data-logo-file]').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) pickLogo(p, f); });
         q('[data-logo-clear]').addEventListener('click', function () { p.logo = ''; delete pending[p.id]; delete previews[p.id]; setDirty(true); render(); });

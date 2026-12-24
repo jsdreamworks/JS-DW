@@ -693,3 +693,4 @@ ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
   .compare tfoot td { padding: .7rem .25rem .9rem; }
   .compare tfoot .button { display: block; width: 100%; padding: .5rem .2rem; font-size: .72rem; line-height: 1.2; white-space: normal; }
 }
+.work__logo--dark { background: #0F1215; border: 1px solid rgba(243,238,230,.12); }
