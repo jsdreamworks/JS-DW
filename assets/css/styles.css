@@ -663,6 +663,8 @@ a { color: var(--teal-light); }
   .js .directory__text::before { background: var(--gold); opacity: .5; }
   .js .directory__name .tag--soon { opacity: .9; }
 }
+ul.tags { margin: var(--space-4) 0 var(--space-6); }
+ul.tags.tags--small { margin: var(--space-3) 0 var(--space-5); }
 /* Care plans: tags never touch the button, buttons line up */
 .care-plan ul.tags { margin: var(--space-3) 0 var(--space-6); }
 .care-plan .button { margin-top: auto; }
