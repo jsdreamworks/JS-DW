@@ -433,7 +433,9 @@ h3.block-title { font-size: var(--step-2); }
 .field__hint { margin: 0; color: var(--text-muted); font-size: var(--step--1); }
 .section--light .field__hint, .section--light .optional { color: var(--ink-muted); }
 .field input, .field select, .field textarea { width: 100%; min-height: 3.25rem; padding: var(--space-3) var(--space-4); border: 1px solid rgba(227,168,114,.3); border-radius: var(--radius); background: rgba(255,255,255,.05); transition: border-color .3s, box-shadow .3s; }
-.field select option { color: #1E2328; }
+.field select { color-scheme: dark; }
+.field select option { background: #252B31; color: #F3EEE6; font-weight: 400; }
+.field select optgroup { background: #15181C; color: #E3A872; font-style: normal; font-weight: 700; }
 .section--light .field input, .section--light .field select, .section--light .field textarea { background: #FFFFFF; border-color: #B9AE9A; color: var(--ink); }
 .field textarea { resize: vertical; min-height: 9rem; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); box-shadow: 0 0 0 6px rgba(194,124,69,.15); }
