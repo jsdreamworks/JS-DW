@@ -586,7 +586,7 @@
       tip = document.createElement('div');
       tip.className = 'copy-notice';
       tip.setAttribute('role', 'status');
-      tip.textContent = '\u00a9 ' + new Date().getFullYear() + ' JS DreamWorks. All content is protected by copyright.';
+      tip.textContent = '\u00a9 2023\u2013' + new Date().getFullYear() + ' JS DreamWorks. All content is protected by copyright.';
       document.body.appendChild(tip);
     }
     tip.classList.remove('is-on');
