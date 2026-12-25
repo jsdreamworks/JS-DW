@@ -739,3 +739,13 @@ img { -webkit-user-drag: none; user-select: none; }
 .site-footer__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid rgba(243,238,230,.2); color: #F3EEE6; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
 .site-footer__social a:hover, .site-footer__social a:focus-visible { color: #1E2328; background: #C27C45; border-color: #C27C45; }
 .site-footer__social .site-footer__reviews { padding-inline: 1rem; font-size: var(--step--1); color: #E3A872; }
+
+/* Phones: keep the 3D mockups and badge fully on screen */
+@media (max-width: 40rem) {
+  .stage { perspective: 1100px; padding-inline: 4%; margin-block: -2.5rem -2rem; }
+  .stage__scene { transform: rotateX(calc(8deg + var(--rx, 0deg))) rotateY(calc(-12deg + var(--ry, 0deg))) scale(.84); }
+  .stage__item--back { transform: translateZ(-70px); }
+  .stage__item--mid { transform: translateZ(-20px); }
+  .stage__item--front { transform: translateZ(45px); }
+  .stage__badge { transform: translateZ(90px); left: 6%; }
+}
